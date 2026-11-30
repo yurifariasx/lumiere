@@ -11,13 +11,17 @@ App Android para registrar e avaliar os filmes que você já assistiu.
 - Recuperação de senha por e-mail
 
 ## Tecnologias
-Kotlin · XML · ViewBinding · MVVM · Navigation Component · Retrofit · Room · Coroutines/Flow · Glide · Firebase Authentication
+Kotlin · XML · ViewBinding · MVVM · Navigation Component · Retrofit · Room · Coroutines/Flow · Glide · Firebase Authentication · Cloud Firestore
 
 ## Como rodar
 1. Crie uma chave de API no TMDB e adicione `TMDB_API_KEY=sua_chave` ao arquivo `local.properties`
 2. Crie um projeto no [Firebase](https://console.firebase.google.com), registre um app Android com o mesmo `applicationId` do projeto e ative o login por e-mail e senha (Authentication)
-3. Baixe o `google-services.json` e coloque na pasta `app/`
+3. crie também um banco no Firestore (modo produção) e publique as regras do arquivo firestore.rules
+4. Baixe o `google-services.json` e coloque na pasta `app/`
 4. Rode o app pelo Android Studio
+
+## Modelo de dados (Firestore)
+`users/{uid}/movies/{movieId}` — um documento por filme marcado pelo usuário, com título, pôster, status (visto, quero ver, favorito), nota e data de atualização. As regras de segurança permitem que cada usuário acesse apenas os próprios dados.
 
 ## Limitações atuais
 - Os filmes marcados ficam salvos apenas no aparelho e ainda não estão associados à conta (sincronização na nuvem prevista).
