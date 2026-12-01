@@ -14,7 +14,10 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="?attr/homeAsUpIndicator"
-            app:title="Detalhes" />
+            app:title="Detalhes"
+            android:progressTint="?attr/colorPrimary"
+            android:secondaryProgressTint="?attr/colorPrimary"
+            android:progressBackgroundTint="?attr/colorOutline"/>
     </com.google.android.material.appbar.AppBarLayout>
 
         <ScrollView
@@ -29,12 +32,13 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <ImageView
+                <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/ivPoster"
                     android:layout_width="match_parent"
                     android:layout_height="420dp"
+                    android:contentDescription="Pôster do filme"
                     android:scaleType="centerCrop"
-                    android:contentDescription="Pôster do filme" />
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Lumiere.Poster" />
 
                 <TextView
                     android:id="@+id/tvTitle"
@@ -139,7 +143,10 @@
             android:id="@+id/progress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center" />
+            android:layout_gravity="center"
+            android:progressTint="?attr/colorPrimary"
+            android:secondaryProgressTint="?attr/colorPrimary"
+            android:progressBackgroundTint="?attr/colorOutline"/>
 
         <LinearLayout
             android:id="@+id/errorGroup"
