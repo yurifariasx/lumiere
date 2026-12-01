@@ -1,6 +1,13 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources xmlns:tools="http://schemas.android.com/tools"
+    >
+    <style name="ShapeAppearance.Lumiere.Poster" parent="">
+        <item name="cornerSize">16dp</item>
+    </style>
 
     <style name="Theme.Lumiere" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
+
         <item name="colorPrimary">@color/lm_primary</item>
         <item name="colorOnPrimary">@color/lm_on_primary</item>
         <item name="colorPrimaryContainer">@color/lm_primary_container</item>
