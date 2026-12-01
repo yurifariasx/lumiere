@@ -31,3 +31,4 @@ Kotlin · XML · ViewBinding · MVVM · Navigation Component · Retrofit · Room
 
 ## Créditos
 This product uses the TMDB API but is not endorsed or certified by TMDB.
+Ícones: [Lucide](https://lucide.dev) (licença ISC)
