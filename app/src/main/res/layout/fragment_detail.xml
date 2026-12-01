@@ -73,7 +73,10 @@
                         android:layout_weight="1"
                         android:layout_marginEnd="4dp"
                         android:checkable="true"
-                        android:text="Já vi" />
+                        android:text="Já vi"
+                        app:backgroundTint="@color/toggle_bg"
+                        android:textColor="@color/toggle_text"
+                        app:strokeColor="@color/toggle_stroke"/>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnWant"
@@ -83,7 +86,10 @@
                         android:layout_weight="1"
                         android:layout_marginEnd="4dp"
                         android:checkable="true"
-                        android:text="Quero ver" />
+                        android:text="Quero ver"
+                        app:backgroundTint="@color/toggle_bg"
+                        android:textColor="@color/toggle_text"
+                        app:strokeColor="@color/toggle_stroke"/>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnFav"
@@ -92,7 +98,10 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:checkable="true"
-                        android:text="Favorito" />
+                        android:text="Favorito"
+                        app:backgroundTint="@color/toggle_bg"
+                        android:textColor="@color/toggle_text"
+                        app:strokeColor="@color/toggle_stroke"/>
                 </LinearLayout>
 
                 <TextView
