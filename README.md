@@ -1,6 +1,9 @@
 # Lumiere
 
 App Android para registrar e avaliar os filmes que você já assistiu.
+## Demonstração
+
+<img src="screenshots/demo.gif" width="260" alt="Demonstração do app Lumiere">
 
 ## Funcionalidades
 - Filmes populares e busca por título
