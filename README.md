@@ -27,9 +27,12 @@ Kotlin · XML · ViewBinding · MVVM · Navigation Component · Retrofit · Room
 ## Modelo de dados (Firestore)
 `users/{uid}/movies/{movieId}` — um documento por filme marcado pelo usuário, com título, pôster, status (visto, quero ver, favorito), nota e data de atualização. As regras de segurança permitem que cada usuário acesse apenas os próprios dados.
 
+## Sincronização
+Com uma conta, a lista de filmes é sincronizada com o Cloud Firestore: ao entrar, o app junta a lista do aparelho com a da nuvem (vence a alteração mais recente) e, ao abrir, usa a nuvem como referência. Ao sair, a lista local é limpa. Sem conta, tudo fica só no aparelho.
+
 ## Limitações atuais
-- Os filmes marcados ficam salvos apenas no aparelho e ainda não estão associados à conta (sincronização na nuvem prevista).
-- As marcações são enviadas ao Firestore, mas ainda não são lidas de volta: ao entrar em outro aparelho, a lista não aparece (sincronização prevista).
+- Não há registro de exclusões: apagar um filme num aparelho offline pode fazer outro aparelho com a lista antiga recriá-lo no próximo login.
+- A lista só é atualizada ao abrir o app ou ao entrar (sem atualização em tempo real).
 
 ## Créditos
 This product uses the TMDB API but is not endorsed or certified by TMDB.
