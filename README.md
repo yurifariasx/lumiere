@@ -10,9 +10,8 @@ App Android para registrar e avaliar os filmes que você já assistiu.
 - Detalhes do filme com sinopse e elenco
 - Marcar como "Já vi", "Quero ver" e "Favorito", com nota em estrelas
 - Perfil com estatísticas
-- Cadastro e login com e-mail e senha (Firebase Authentication), com sessão persistente e logout.
-- Recuperação de senha por e-mail
-- Marcações salvas também na nuvem (Cloud Firestore) para usuários logados
+- Cadastro, login e recuperação de senha por e-mail (Firebase Authentication)
+- Sincronização da lista entre aparelhos (Cloud Firestore)
 
 ## Tecnologias
 Kotlin · XML · ViewBinding · MVVM · Navigation Component · Retrofit · Room · Coroutines/Flow · Glide · Firebase Authentication · Cloud Firestore
