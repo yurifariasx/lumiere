@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.example.lumiere.data.CloudMovieRepository
 
 sealed interface DetailState {
     data object Loading : DetailState
@@ -28,6 +29,7 @@ class DetailViewModel(
     private val movieId: Int = savedStateHandle["movieId"] ?: -1
     private val dao = AppDatabase.get(application).movieEntryDao()
 
+    private val cloud = CloudMovieRepository()
     private val _state = MutableStateFlow<DetailState>(DetailState.Loading)
     val state: StateFlow<DetailState> = _state
 
@@ -79,7 +81,13 @@ class DetailViewModel(
             val updated = change(current).copy(updatedAt = System.currentTimeMillis())
             val empty = !updated.watched && !updated.wantToWatch &&
                     !updated.favorite && updated.rating == 0f
-            if (empty) dao.delete(movie.id) else dao.upsert(updated)
+            if (empty) {
+                dao.delete(movie.id)
+                cloud.delete(movie.id)
+            } else {
+                dao.upsert(updated)
+                cloud.upsert(updated)
+            }
         }
     }
 }
