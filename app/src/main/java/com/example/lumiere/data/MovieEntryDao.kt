@@ -42,4 +42,14 @@ interface MovieEntryDao {
 
     @Query("SELECT AVG(rating) FROM movie_entries WHERE rating > 0")
     fun observeAverageRating(): Flow<Double?>
+
+
+    @Query("SELECT * FROM movie_entries")
+    suspend fun getAll(): List<MovieEntry>
+
+    @Upsert
+    suspend fun upsertAll(entries: List<MovieEntry>)
+
+    @Query("DELETE FROM movie_entries")
+    suspend fun clear()
 }
