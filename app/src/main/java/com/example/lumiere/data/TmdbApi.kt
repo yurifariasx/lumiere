@@ -24,4 +24,13 @@ interface TmdbApi {
         @Query("language") language: String = "pt-BR",
         @Query("append_to_response") append: String = "credits"
     ): MovieDetails
+
+    @GET("discover/movie")
+    suspend fun discoverMovies(
+        @Query("with_genres") genreId: Int,
+        @Query("language") language: String = "pt-BR",
+        @Query("sort_by") sortBy: String = "popularity.desc",
+        @Query("vote_count.gte") minVotes: Int = 100,
+        @Query("page") page: Int = 1
+    ): MovieResponse
 }
