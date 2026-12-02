@@ -43,7 +43,7 @@ class ProfileFragment : Fragment() {
         binding.btnLogout.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Sair da conta")
-                .setMessage("Deseja realmente sair?")
+                .setMessage("Seus filmes continuam salvos na sua conta, mas serão removidos deste aparelho. Deseja sair?")
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Sair") { _, _ -> sessionViewModel.signOut() }
                 .show()
