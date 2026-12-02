@@ -7,11 +7,13 @@ App Android para registrar e avaliar os filmes que você já assistiu.
 
 ## Funcionalidades
 - Filmes populares e busca por título
+
 - Detalhes do filme com sinopse e elenco
 - Marcar como "Já vi", "Quero ver" e "Favorito", com nota em estrelas
 - Perfil com estatísticas
 - Cadastro, login e recuperação de senha por e-mail (Firebase Authentication)
 - Sincronização da lista entre aparelhos (Cloud Firestore)
+- Home organizada por gêneros (Populares, Ação, Aventura, Comédia, Drama, Terror, Ficção científica, Animação e Romance)
 
 ## Tecnologias
 Kotlin · XML · ViewBinding · MVVM · Navigation Component · Retrofit · Room · Coroutines/Flow · Glide · Firebase Authentication · Cloud Firestore
