@@ -16,18 +16,14 @@ App Android para registrar e avaliar os filmes que você já assistiu.
 ## Tecnologias
 Kotlin · XML · ViewBinding · MVVM · Navigation Component · Retrofit · Room · Coroutines/Flow · Glide · Firebase Authentication · Cloud Firestore
 
-## Como rodar
-1. Crie uma chave de API no TMDB e adicione `TMDB_API_KEY=sua_chave` ao arquivo `local.properties`
-2. Crie um projeto no [Firebase](https://console.firebase.google.com), registre um app Android com o mesmo `applicationId` do projeto e ative o login por e-mail e senha (Authentication)
-3. crie também um banco no Firestore (modo produção) e publique as regras do arquivo firestore.rules
-4. Baixe o `google-services.json` e coloque na pasta `app/`
-4. Rode o app pelo Android Studio
-
 ## Modelo de dados (Firestore)
 `users/{uid}/movies/{movieId}` — um documento por filme marcado pelo usuário, com título, pôster, status (visto, quero ver, favorito), nota e data de atualização. As regras de segurança permitem que cada usuário acesse apenas os próprios dados.
 
 ## Sincronização
 Com uma conta, a lista de filmes é sincronizada com o Cloud Firestore: ao entrar, o app junta a lista do aparelho com a da nuvem (vence a alteração mais recente) e, ao abrir, usa a nuvem como referência. Ao sair, a lista local é limpa. Sem conta, tudo fica só no aparelho.
+
+## Testar o app
+Baixe o APK na aba [Releases](https://github.com/yurifariasx/lumiere/releases), instale em um celular Android e crie uma conta pelo próprio app para testar o login e a sincronização.
 
 ## Limitações atuais
 - Não há registro de exclusões: apagar um filme num aparelho offline pode fazer outro aparelho com a lista antiga recriá-lo no próximo login.
