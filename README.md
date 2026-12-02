@@ -12,6 +12,7 @@ App Android para registrar e avaliar os filmes que você já assistiu.
 - Perfil com estatísticas
 - Cadastro e login com e-mail e senha (Firebase Authentication), com sessão persistente e logout.
 - Recuperação de senha por e-mail
+- Marcações salvas também na nuvem (Cloud Firestore) para usuários logados
 
 ## Tecnologias
 Kotlin · XML · ViewBinding · MVVM · Navigation Component · Retrofit · Room · Coroutines/Flow · Glide · Firebase Authentication · Cloud Firestore
@@ -28,6 +29,7 @@ Kotlin · XML · ViewBinding · MVVM · Navigation Component · Retrofit · Room
 
 ## Limitações atuais
 - Os filmes marcados ficam salvos apenas no aparelho e ainda não estão associados à conta (sincronização na nuvem prevista).
+- As marcações são enviadas ao Firestore, mas ainda não são lidas de volta: ao entrar em outro aparelho, a lista não aparece (sincronização prevista).
 
 ## Créditos
 This product uses the TMDB API but is not endorsed or certified by TMDB.
