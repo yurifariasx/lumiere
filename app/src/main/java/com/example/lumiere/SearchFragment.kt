@@ -27,7 +27,7 @@ class SearchFragment : Fragment() {
     private val adapter = MovieAdapter { movie ->
         findNavController().navigate(
             R.id.detailFragment,
-            bundleOf("movieId" to movie.id)
+            bundleOf("movieId" to movie.id, "mediaType" to (movie.mediaType ?: "movie"))
         )
     }
 

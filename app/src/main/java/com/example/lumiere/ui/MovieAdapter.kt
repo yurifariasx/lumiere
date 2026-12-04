@@ -20,7 +20,8 @@ class MovieAdapter(private val onClick: (Movie) -> Unit) :
         val movie = getItem(position)
         holder.itemView.setOnClickListener { onClick(movie) }
         holder.binding.tvTitle.text = movie.title
-        holder.binding.tvRating.text = "★ %.1f".format(movie.voteAverage)
+        val rating = "★ %.1f".format(movie.voteAverage)
+        holder.binding.tvRating.text = if (movie.mediaType == "tv") "Série • $rating" else rating
         Glide.with(holder.itemView)
             .load("https://image.tmdb.org/t/p/w500${movie.posterPath}")
             .into(holder.binding.ivPoster)

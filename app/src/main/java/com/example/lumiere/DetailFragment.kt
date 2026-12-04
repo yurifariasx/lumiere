@@ -61,11 +61,22 @@ class DetailFragment : Fragment() {
             val m = state.movie
             binding.tvTitle.text = m.title
 
+            val isTv = viewModel.mediaType == "tv"
             val year = m.releaseDate?.take(4).orEmpty()
-            val runtime = m.runtime?.takeIf { it > 0 }
-                ?.let { "${it / 60}h ${"%02d".format(it % 60)}min" }
+            val duration = if (isTv) {
+                val seasons = m.numberOfSeasons?.let {
+                    if (it == 1) "1 temporada" else "$it temporadas"
+                }
+                val episode = m.episodeRunTime?.firstOrNull()?.takeIf { it > 0 }?.let { "$it min/ep" }
+                listOfNotNull(seasons, episode).joinToString(" • ").ifBlank { null }
+            } else {
+                m.runtime?.takeIf { it > 0 }?.let { "${it / 60}h ${"%02d".format(it % 60)}min" }
+            }
             binding.tvInfo.text = listOfNotNull(
-                year.ifBlank { null }, runtime, "★ %.1f".format(m.voteAverage)
+                if (isTv) "Série" else null,
+                year.ifBlank { null },
+                duration,
+                "★ %.1f".format(m.voteAverage)
             ).joinToString("  •  ")
 
             binding.tvGenres.text = m.genres.joinToString(", ") { it.name }

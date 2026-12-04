@@ -27,7 +27,7 @@ class HomeFragment : Fragment() {
         onMovieClick = { movie ->
             findNavController().navigate(
                 R.id.detailFragment,
-                bundleOf("movieId" to movie.id)
+                bundleOf("movieId" to movie.id, "mediaType" to (movie.mediaType ?: "movie"))
             )
         },
         onRetry = { index -> viewModel.retry(index) }
