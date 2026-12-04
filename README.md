@@ -6,9 +6,8 @@ App Android para registrar e avaliar os filmes que você já assistiu.
 <img src="screenshots/demo.gif" width="260" alt="Demonstração do app Lumiere">
 
 ## Funcionalidades
-- Filmes populares e busca por título
-
-- Detalhes do filme com sinopse e elenco
+- Filmes e séries, com Home organizada por gêneros e busca unificada
+- Detalhes do filme e serie com sinopse e elenco
 - Marcar como "Já vi", "Quero ver" e "Favorito", com nota em estrelas
 - Perfil com estatísticas
 - Cadastro, login e recuperação de senha por e-mail (Firebase Authentication)
@@ -19,7 +18,7 @@ App Android para registrar e avaliar os filmes que você já assistiu.
 Kotlin · XML · ViewBinding · MVVM · Navigation Component · Retrofit · Room · Coroutines/Flow · Glide · Firebase Authentication · Cloud Firestore
 
 ## Modelo de dados (Firestore)
-`users/{uid}/movies/{movieId}` — um documento por filme marcado pelo usuário, com título, pôster, status (visto, quero ver, favorito), nota e data de atualização. As regras de segurança permitem que cada usuário acesse apenas os próprios dados.
+`users/{uid}/movies/{id}` — um documento por título marcado pelo usuário (`{id}` para filmes e `tv_{id}` para séries), com título, pôster, status (visto, quero ver, favorito), nota e data de atualização.
 
 ## Sincronização
 Com uma conta, a lista de filmes é sincronizada com o Cloud Firestore: ao entrar, o app junta a lista do aparelho com a da nuvem (vence a alteração mais recente) e, ao abrir, usa a nuvem como referência. Ao sair, a lista local é limpa. Sem conta, tudo fica só no aparelho.

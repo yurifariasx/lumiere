@@ -27,7 +27,7 @@ class SearchFragment : Fragment() {
     private val adapter = MovieAdapter { movie ->
         findNavController().navigate(
             R.id.detailFragment,
-            bundleOf("movieId" to movie.id)
+            bundleOf("movieId" to movie.id, "mediaType" to (movie.mediaType ?: "movie"))
         )
     }
 
@@ -58,8 +58,8 @@ class SearchFragment : Fragment() {
             if (state is SearchState.Loading) View.VISIBLE else View.GONE
 
         val message = when (state) {
-            is SearchState.Idle -> "Digite o nome de um filme"
-            is SearchState.Empty -> "Nenhum filme encontrado"
+            is SearchState.Idle -> "Digite o nome de um filme ou série"
+            is SearchState.Empty -> "Nenhum resultado encontrado"
             is SearchState.Error -> "Erro ao buscar. Verifique sua conexão."
             else -> null
         }

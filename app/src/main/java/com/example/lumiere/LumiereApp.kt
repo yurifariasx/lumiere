@@ -29,7 +29,11 @@ class LumiereApp : Application() {
 
             when {
                 uid != null && previous != uid -> appScope.launch {
-                    if (first) sync.pullFromCloud() else sync.mergeOnLogin()
+                    if (first) {
+                        sync.pullFromCloud()
+                    } else {
+                        sync.replaceLocalWithCloud()
+                    }
                 }
                 uid == null && previous != null -> appScope.launch {
                     sync.clearLocal()

@@ -27,7 +27,7 @@ class MyListFragment : Fragment() {
     private val adapter = EntryAdapter { entry ->
         findNavController().navigate(
             R.id.detailFragment,
-            bundleOf("movieId" to entry.movieId)
+            bundleOf("movieId" to entry.movieId, "mediaType" to entry.mediaType)
         )
     }
 

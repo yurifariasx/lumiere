@@ -20,10 +20,11 @@ class EntryAdapter(private val onClick: (MovieEntry) -> Unit) :
     override fun onBindViewHolder(holder: VH, position: Int) {
         val entry = getItem(position)
         holder.binding.tvTitle.text = entry.title
+        val prefix = if (entry.mediaType == "tv") "Série • " else ""
         holder.binding.tvRating.text = when {
-            entry.rating > 0f -> "Sua nota: ★ %.1f".format(entry.rating)
-            entry.watched -> "Sem nota ainda"
-            else -> ""
+            entry.rating > 0f -> prefix + "Sua nota: ★ %.1f".format(entry.rating)
+            entry.watched -> prefix + "Sem nota ainda"
+            else -> prefix.removeSuffix(" • ")
         }
 
         if (entry.posterPath != null) {
@@ -38,7 +39,8 @@ class EntryAdapter(private val onClick: (MovieEntry) -> Unit) :
     }
 
     object Diff : DiffUtil.ItemCallback<MovieEntry>() {
-        override fun areItemsTheSame(a: MovieEntry, b: MovieEntry) = a.movieId == b.movieId
+        override fun areItemsTheSame(a: MovieEntry, b: MovieEntry) =
+            a.movieId == b.movieId && a.mediaType == b.mediaType
         override fun areContentsTheSame(a: MovieEntry, b: MovieEntry) = a == b
     }
 }

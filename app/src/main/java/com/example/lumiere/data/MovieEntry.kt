@@ -1,11 +1,11 @@
 package com.example.lumiere.data
 
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 
-@Entity(tableName = "movie_entries")
+@Entity(tableName = "movie_entries", primaryKeys = ["movieId", "mediaType"])
 data class MovieEntry(
-    @PrimaryKey val movieId: Int,
+    val movieId: Int,
+    val mediaType: String = "movie",
     val title: String,
     val posterPath: String?,
     val watched: Boolean = false,

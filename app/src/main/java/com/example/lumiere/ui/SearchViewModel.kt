@@ -1,5 +1,6 @@
 package com.example.lumiere.ui
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.lumiere.data.Movie
@@ -38,11 +39,14 @@ class SearchViewModel : ViewModel() {
                 }
                 _state.value = SearchState.Loading
                 _state.value = try {
-                    val results = RetrofitClient.api.searchMovies(q).results
+                    val results = RetrofitClient.api.searchMulti(q).results.filter {
+                        (it.mediaType == "movie" || it.mediaType == "tv") && it.posterPath != null
+                    }
                     if (results.isEmpty()) SearchState.Empty else SearchState.Success(results)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
+                    Log.w("HomeViewModel", "Falha ao carregar a seção", e)
                     SearchState.Error
                 }
             }
