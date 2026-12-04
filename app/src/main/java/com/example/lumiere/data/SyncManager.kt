@@ -60,6 +60,16 @@ class SyncManager(
         Log.d(TAG, "Lista local limpa")
     }
 
+    /** Descarta o que está no aparelho e usa só a lista da conta. */
+    suspend fun replaceLocalWithCloud() {
+        val remote = fetchOrNull()
+        db.withTransaction {
+            dao.clear()
+            if (remote != null) dao.upsertAll(remote)
+        }
+        Log.d(TAG, "Lista local substituída pela da nuvem: ${remote?.size ?: 0} títulos")
+    }
+
     private suspend fun fetchOrNull(): List<MovieEntry>? = try {
         cloud.fetchAll()
     } catch (e: Exception) {
