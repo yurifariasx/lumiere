@@ -8,17 +8,17 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface MovieEntryDao {
 
-    @Query("SELECT * FROM movie_entries WHERE movieId = :id")
-    fun observe(id: Int): Flow<MovieEntry?>
+    @Query("SELECT * FROM movie_entries WHERE movieId = :id AND mediaType = :type")
+    fun observe(id: Int, type: String): Flow<MovieEntry?>
 
-    @Query("SELECT * FROM movie_entries WHERE movieId = :id")
-    suspend fun get(id: Int): MovieEntry?
+    @Query("SELECT * FROM movie_entries WHERE movieId = :id AND mediaType = :type")
+    suspend fun get(id: Int, type: String): MovieEntry?
 
     @Upsert
     suspend fun upsert(entry: MovieEntry)
 
-    @Query("DELETE FROM movie_entries WHERE movieId = :id")
-    suspend fun delete(id: Int)
+    @Query("DELETE FROM movie_entries WHERE movieId = :id AND mediaType = :type")
+    suspend fun delete(id: Int, type: String)
 
     @Query("SELECT * FROM movie_entries WHERE watched = 1 ORDER BY updatedAt DESC")
     fun observeWatched(): Flow<List<MovieEntry>>
@@ -28,8 +28,6 @@ interface MovieEntryDao {
 
     @Query("SELECT * FROM movie_entries WHERE favorite = 1 ORDER BY updatedAt DESC")
     fun observeFavorites(): Flow<List<MovieEntry>>
-
-
 
     @Query("SELECT COUNT(*) FROM movie_entries WHERE watched = 1")
     fun observeWatchedCount(): Flow<Int>
@@ -42,7 +40,6 @@ interface MovieEntryDao {
 
     @Query("SELECT AVG(rating) FROM movie_entries WHERE rating > 0")
     fun observeAverageRating(): Flow<Double?>
-
 
     @Query("SELECT * FROM movie_entries")
     suspend fun getAll(): List<MovieEntry>

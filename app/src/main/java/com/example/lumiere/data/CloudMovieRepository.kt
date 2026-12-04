@@ -19,16 +19,19 @@ class CloudMovieRepository(
         return firestore.collection("users").document(uid).collection("movies")
     }
 
+    private fun docId(movieId: Int, mediaType: String) =
+        if (mediaType == "tv") "tv_$movieId" else movieId.toString()
+
     fun upsert(entry: MovieEntry) {
         movies()
-            ?.document(entry.movieId.toString())
+            ?.document(docId(entry.movieId, entry.mediaType))
             ?.set(entry.toMap())
             ?.addOnFailureListener { Log.w(TAG, "Falha ao salvar na nuvem", it) }
     }
 
-    fun delete(movieId: Int) {
+    fun delete(movieId: Int, mediaType: String) {
         movies()
-            ?.document(movieId.toString())
+            ?.document(docId(movieId, mediaType))
             ?.delete()
             ?.addOnFailureListener { Log.w(TAG, "Falha ao remover da nuvem", it) }
     }
@@ -37,7 +40,9 @@ class CloudMovieRepository(
         val col = movies() ?: return
         entries.chunked(400).forEach { chunk ->
             val batch = firestore.batch()
-            chunk.forEach { batch.set(col.document(it.movieId.toString()), it.toMap()) }
+            chunk.forEach {
+                batch.set(col.document(docId(it.movieId, it.mediaType)), it.toMap())
+            }
             batch.commit().addOnFailureListener { Log.w(TAG, "Falha no envio em lote", it) }
         }
     }
@@ -47,10 +52,12 @@ class CloudMovieRepository(
         val col = movies() ?: return null
         val snapshot = col.get().await()
         return snapshot.documents.mapNotNull { doc ->
-            val id = doc.id.toIntOrNull() ?: return@mapNotNull null
+            val isTv = doc.id.startsWith("tv_")
+            val id = doc.id.removePrefix("tv_").toIntOrNull() ?: return@mapNotNull null
             val title = doc.getString("title") ?: return@mapNotNull null
             MovieEntry(
                 movieId = id,
+                mediaType = if (isTv) "tv" else "movie",
                 title = title,
                 posterPath = doc.getString("posterPath"),
                 watched = doc.getBoolean("watched") ?: false,
@@ -64,6 +71,7 @@ class CloudMovieRepository(
 
     private fun MovieEntry.toMap() = mapOf(
         "title" to title,
+        "mediaType" to mediaType,
         "posterPath" to posterPath,
         "watched" to watched,
         "wantToWatch" to wantToWatch,

@@ -1,5 +1,6 @@
 package com.example.lumiere.ui
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.lumiere.data.Movie
@@ -43,6 +44,7 @@ class SearchViewModel : ViewModel() {
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
+                    Log.w("HomeViewModel", "Falha ao carregar a seção", e)
                     SearchState.Error
                 }
             }

@@ -30,15 +30,15 @@ class SyncManager(
     suspend fun mergeOnLogin() {
         val remote = fetchOrNull() ?: return
         val local = dao.getAll()
-        val remoteById = remote.associateBy { it.movieId }
-        val localById = local.associateBy { it.movieId }
+        val remoteByKey = remote.associateBy { it.key() }
+        val localByKey = local.associateBy { it.key() }
 
         val toRoom = mutableListOf<MovieEntry>()
         val toCloud = mutableListOf<MovieEntry>()
 
-        for (id in remoteById.keys + localById.keys) {
-            val r = remoteById[id]
-            val l = localById[id]
+        for (key in remoteByKey.keys + localByKey.keys) {
+            val r = remoteByKey[key]
+            val l = localByKey[key]
             when {
                 l == null && r != null -> toRoom += r
                 r == null && l != null -> toCloud += l
@@ -51,6 +51,8 @@ class SyncManager(
         cloud.upsertAll(toCloud)
         Log.d(TAG, "Merge: ${toRoom.size} para o aparelho, ${toCloud.size} para a nuvem")
     }
+
+    private fun MovieEntry.key() = "$mediaType:$movieId"
 
     /** Saída da conta: limpa a lista local (os dados continuam na nuvem). */
     suspend fun clearLocal() {
