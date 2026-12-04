@@ -14,6 +14,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.lumiere.databinding.FragmentHomeBinding
 import com.example.lumiere.ui.HomeViewModel
+import com.example.lumiere.ui.MediaKind
 import com.example.lumiere.ui.SectionAdapter
 import kotlinx.coroutines.launch
 
@@ -43,6 +44,17 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.rvSections.layoutManager = LinearLayoutManager(requireContext())
         binding.rvSections.adapter = adapter
+        binding.toggleKind.check(
+            if (viewModel.kind.value == MediaKind.TV) R.id.btnKindTv else R.id.btnKindMovies
+        )
+        binding.toggleKind.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (isChecked) {
+                viewModel.selectKind(
+                    if (checkedId == R.id.btnKindTv) MediaKind.TV else MediaKind.MOVIE
+                )
+                binding.rvSections.scrollToPosition(0)
+            }
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
