@@ -3,7 +3,9 @@
 App Android para registrar e avaliar os filmes que você já assistiu.
 ## Demonstração
 
-<img src="screenshots/demo.gif" width="260" alt="Demonstração do app Lumiere">
+| Filmes e séries por gênero | Marcar, avaliar e acompanhar |
+|---|---|
+| <img src="screenshots/demo.gif" width="240" alt="Home com filmes e séries por gênero">|
 
 ## Funcionalidades
 - Filmes e séries, com Home organizada por gêneros e busca unificada
